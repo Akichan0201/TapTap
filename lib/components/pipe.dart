@@ -19,16 +19,11 @@ class PipeComponent extends SpriteComponent with HasGameRef<TapTapGame> {
       flipVertically();
     }
   }
-
-  @override
-  void update(double dt) {
-    super.update(dt);
-  }
 }
 
 class PipePairComponent extends PositionComponent with HasGameRef<TapTapGame> {
   final double gapY;
-  bool scored = false;
+  bool isPassed = false;
 
   PipePairComponent({required double x, required this.gapY}) : super(position: Vector2(x, 0));
 
@@ -37,18 +32,16 @@ class PipePairComponent extends PositionComponent with HasGameRef<TapTapGame> {
     final topPipeHeight = gapY - GameConfig.gapSize / 2;
     final bottomPipeHeight = gameRef.size.y - (gapY + GameConfig.gapSize / 2) - GameConfig.groundHeight;
 
-    // Top Pipe
     add(PipeComponent(
       isTop: true,
-      position: Vector2(GameConfig.pipeWidth / 2, topPipeHeight / 2),
-      size: Vector2(GameConfig.pipeWidth, topPipeHeight),
+      position: Vector2(GameConfig.monolithWidth / 2, topPipeHeight / 2),
+      size: Vector2(GameConfig.monolithWidth, topPipeHeight),
     ));
 
-    // Bottom Pipe
     add(PipeComponent(
       isTop: false,
-      position: Vector2(GameConfig.pipeWidth / 2, gapY + GameConfig.gapSize / 2 + bottomPipeHeight / 2),
-      size: Vector2(GameConfig.pipeWidth, bottomPipeHeight),
+      position: Vector2(GameConfig.monolithWidth / 2, gapY + GameConfig.gapSize / 2 + bottomPipeHeight / 2),
+      size: Vector2(GameConfig.monolithWidth, bottomPipeHeight),
     ));
   }
 
@@ -56,15 +49,16 @@ class PipePairComponent extends PositionComponent with HasGameRef<TapTapGame> {
   void update(double dt) {
     super.update(dt);
     if (gameRef.state == GameState.playing) {
-      position.x -= GameConfig.pipeSpeed * dt;
-
-      if (!scored && position.x + GameConfig.pipeWidth < gameRef.bird.position.x) {
-        scored = true;
+      position.x -= GameConfig.horizontalSpeed * dt;
+      
+      // Scoring logic: when bird passes the right edge of the monolith
+      // We use bird.x (center) > monolith right edge (position.x + width)
+      if (!isPassed && gameRef.bird.position.x > position.x + GameConfig.monolithWidth) {
+        isPassed = true;
         gameRef.incrementScore();
-        FlameAudio.play('score.wav');
       }
     }
-    if (position.x + GameConfig.pipeWidth < 0) {
+    if (position.x + GameConfig.monolithWidth < 0) {
       removeFromParent();
     }
   }

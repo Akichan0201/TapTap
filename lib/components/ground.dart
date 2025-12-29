@@ -10,7 +10,7 @@ class GroundComponent extends ParallaxComponent<TapTapGame> with HasGameRef<TapT
   Future<void> onLoad() async {
     parallax = await gameRef.loadParallax(
       [ParallaxImageData('ground.png')],
-      baseVelocity: Vector2(GameConfig.pipeSpeed, 0),
+      baseVelocity: Vector2(GameConfig.horizontalSpeed, 0),
       fill: LayerFill.none,
       alignment: Alignment.bottomCenter,
     );

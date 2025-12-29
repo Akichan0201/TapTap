@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "511842172674",
+    "project_id": "taptap-1-multiplayer-77c33",
+    "storage_bucket": "taptap-1-multiplayer-77c33.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:511842172674:android:0d5885c32890c9ea92cc1b",
+        "android_client_info": {
+          "package_name": "com.example.taptap.taptap"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyD2jW5_-xd1reMyB3OLdLF4PYoJh9uzGNg"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
